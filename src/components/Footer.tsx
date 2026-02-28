@@ -18,9 +18,9 @@ export default function Footer() {
           <div>
             <h4 className="text-white font-semibold mb-4">Contacto</h4>
             <ul className="flex flex-col gap-2 text-sm text-gray-400">
-              <li>📍 Av. Principal 1234, Ciudad</li>
-              <li>📞 +595 (21) 000-0000</li>
-              <li>✉️ info@daenlab.com</li>
+              <li>📍 Teniente Rivas 111214, Ñemby</li>
+              <li>📞 +595 (972) 73 53 40</li>
+              <li>✉️ contacto@daen.com.py</li>
             </ul>
           </div>
 

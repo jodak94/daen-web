@@ -91,7 +91,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <p className="font-semibold text-gray-900">Email</p>
-                  <p className="text-gray-600 text-sm">daenlab@hotmail.com</p>
+                  <p className="text-gray-600 text-sm">contacto@daen.com.py</p>
                 </div>
               </div>
 

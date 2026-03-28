@@ -1,31 +1,31 @@
 const services = [
   {
-    icon: '🩸',
+    num: '01',
     title: 'Análisis de Sangre',
     description: 'Hemograma completo, recuento de células sanguíneas, fórmula leucocitaria y evaluación del estado hematológico general.',
   },
   {
-    icon: '🧪',
+    num: '02',
     title: 'Bioquímica Clínica',
     description: 'Glucosa, colesterol, triglicéridos, perfil hepático, renal y electrolitos. Evaluación metabólica integral.',
   },
   {
-    icon: '💧',
+    num: '03',
     title: 'Análisis de Orina',
     description: 'Uroanálisis completo, sedimento urinario, urocultivo y pruebas de función renal.',
   },
   {
-    icon: '🦠',
+    num: '04',
     title: 'Microbiología y Cultivos',
     description: 'Cultivos bacterianos, antibiogramas, identificación de patógenos y diagnóstico de infecciones.',
   },
   {
-    icon: '🔬',
+    num: '05',
     title: 'Hormonas y Marcadores',
     description: 'Panel hormonal (tiroides, reproducción, suprarrenal), marcadores tumorales y proteínas específicas.',
   },
   {
-    icon: '🏥',
+    num: '06',
     title: 'Pruebas Infecciosas',
     description: 'COVID-19, influenza, VIH, hepatitis, dengue, toxoplasmosis y otras patologías infecciosas.',
   },
@@ -33,30 +33,73 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="servicios" className="py-24 bg-gray-50">
+    <section id="servicios" className="py-28" style={{ backgroundColor: 'var(--green-tint)' }}>
       <div className="max-w-6xl mx-auto px-6">
+
+        {/* Header */}
         <div className="text-center mb-14">
-          <span className="text-[#2D7A27] font-semibold text-sm uppercase tracking-widest">
+          <span
+            className="inline-block text-xs font-semibold tracking-widest uppercase mb-4"
+            style={{ color: 'var(--green)', fontFamily: 'var(--font-body, system-ui)' }}
+          >
             Qué Ofrecemos
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-3 mb-4">
+          <h2
+            style={{
+              fontFamily: 'var(--font-heading, system-ui)',
+              fontSize: 'clamp(28px, 3.5vw, 44px)',
+              fontWeight: 700,
+              lineHeight: 1.15,
+              color: 'var(--text)',
+              letterSpacing: '-0.02em',
+            }}
+          >
             Nuestros Servicios
           </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+          <p
+            className="mt-4 max-w-2xl mx-auto"
+            style={{
+              fontFamily: 'var(--font-body, system-ui)',
+              fontSize: '15px',
+              lineHeight: 1.75,
+              color: 'var(--text-soft)',
+            }}
+          >
             Ofrecemos una amplia gama de análisis clínicos con tecnología de punta
             y personal altamente calificado para cada tipo de estudio.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {services.map((service) => (
-            <div
-              key={service.title}
-              className="bg-white rounded-2xl p-7 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 border border-gray-100"
-            >
-              <span className="text-4xl mb-4 block">{service.icon}</span>
-              <h3 className="font-bold text-gray-900 text-lg mb-3">{service.title}</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">{service.description}</p>
+            <div key={service.num} className="service-card">
+              <div
+                className="text-xs font-bold mb-4"
+                style={{ color: 'var(--green)', fontFamily: 'var(--font-heading, system-ui)', opacity: 0.6 }}
+              >
+                {service.num}
+              </div>
+              <h3
+                className="mb-3 font-semibold"
+                style={{
+                  fontFamily: 'var(--font-heading, system-ui)',
+                  fontSize: '18px',
+                  color: 'var(--text)',
+                }}
+              >
+                {service.title}
+              </h3>
+              <p
+                style={{
+                  fontFamily: 'var(--font-body, system-ui)',
+                  fontSize: '14px',
+                  lineHeight: 1.8,
+                  color: 'var(--text-soft)',
+                }}
+              >
+                {service.description}
+              </p>
             </div>
           ))}
         </div>

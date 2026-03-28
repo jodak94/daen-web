@@ -1,53 +1,126 @@
 const stats = [
-  { value: '+15', label: 'Años de experiencia', description: 'Trayectoria comprobada en diagnóstico clínico' },
-  { value: '+50K', label: 'Análisis realizados', description: 'Resultados entregados con precisión y confiabilidad' },
-  { value: '5', label: 'Profesionales', description: 'Equipo certificado en bioquímica y microbiología' },
+  { value: '+15', label: 'Años de experiencia',  description: 'Trayectoria comprobada en diagnóstico clínico' },
+  { value: '+50K', label: 'Análisis realizados',  description: 'Resultados entregados con precisión y confiabilidad' },
+  { value: '5',   label: 'Profesionales',         description: 'Equipo certificado en bioquímica y microbiología' },
   { value: '24h', label: 'Promedio de respuesta', description: 'Resultados disponibles en el menor tiempo posible' },
 ];
 
 const reasons = [
-  { icon: '✅', text: 'Equipos calibrados y certificados por organismos nacionales' },
-  { icon: '✅', text: 'Resultados disponibles por correo electrónico o retiro en sala' },
-  { icon: '✅', text: 'Personal médico disponible para consultas sobre tus resultados' },
-  { icon: '✅', text: 'Sistema de gestión de calidad con trazabilidad completa' },
-  { icon: '✅', text: 'Amplio horario de atención de lunes a sábado' },
-  { icon: '✅', text: 'Ambiente cómodo, limpio y con atención personalizada' },
+  'Equipos calibrados y certificados por organismos nacionales',
+  'Resultados disponibles por correo electrónico o retiro en sala',
+  'Personal médico disponible para consultas sobre tus resultados',
+  'Sistema de gestión de calidad con trazabilidad completa',
+  'Amplio horario de atención de lunes a sábado',
+  'Ambiente cómodo, limpio y con atención personalizada',
 ];
 
 export default function WhyUs() {
   return (
-    <section className="py-24 bg-[#2D7A27]">
+    <section className="py-28" style={{ backgroundColor: 'var(--green-dark)' }}>
       <div className="max-w-6xl mx-auto px-6">
+
+        {/* Header */}
         <div className="text-center mb-14">
-          <span className="text-green-200 font-semibold text-sm uppercase tracking-widest">
+          <span
+            className="inline-block text-xs font-semibold tracking-widest uppercase mb-4"
+            style={{ color: 'var(--green-light)', fontFamily: 'var(--font-body, system-ui)' }}
+          >
             Por Qué Elegirnos
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-white mt-3 mb-4">
+          <h2
+            style={{
+              fontFamily: 'var(--font-heading, system-ui)',
+              fontSize: 'clamp(28px, 3.5vw, 44px)',
+              fontWeight: 700,
+              lineHeight: 1.15,
+              color: '#ffffff',
+              letterSpacing: '-0.02em',
+            }}
+          >
             Confianza respaldada por resultados
           </h2>
-          <p className="text-green-100 max-w-2xl mx-auto">
+          <p
+            className="mt-4 max-w-2xl mx-auto"
+            style={{
+              fontFamily: 'var(--font-body, system-ui)',
+              fontSize: '15px',
+              color: 'rgba(255,255,255,0.6)',
+              lineHeight: 1.75,
+            }}
+          >
             Elegir el laboratorio correcto marca la diferencia en tu diagnóstico.
             En DAEN Lab nos comprometemos con tu salud cada día.
           </p>
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
           {stats.map((stat) => (
-            <div key={stat.label} className="bg-white/10 backdrop-blur rounded-2xl p-6 text-center">
-              <div className="text-4xl md:text-5xl font-bold text-white mb-2">{stat.value}</div>
-              <div className="text-green-200 font-semibold mb-1">{stat.label}</div>
-              <div className="text-green-100 text-xs">{stat.description}</div>
+            <div
+              key={stat.label}
+              className="text-center p-6 rounded-xl"
+              style={{ backgroundColor: 'rgba(255,255,255,0.08)' }}
+            >
+              <div
+                style={{
+                  fontFamily: 'var(--font-heading, system-ui)',
+                  fontSize: '52px',
+                  fontWeight: 800,
+                  color: '#ffffff',
+                  lineHeight: 1,
+                  marginBottom: '6px',
+                  letterSpacing: '-0.02em',
+                }}
+              >
+                {stat.value}
+              </div>
+              <div
+                style={{
+                  fontFamily: 'var(--font-body, system-ui)',
+                  fontSize: '13px',
+                  fontWeight: 500,
+                  color: 'var(--green-light)',
+                  marginBottom: '4px',
+                }}
+              >
+                {stat.label}
+              </div>
+              <div
+                style={{
+                  fontFamily: 'var(--font-body, system-ui)',
+                  fontSize: '12px',
+                  color: 'rgba(255,255,255,0.42)',
+                  lineHeight: 1.5,
+                }}
+              >
+                {stat.description}
+              </div>
             </div>
           ))}
         </div>
 
         {/* Reasons */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {reasons.map((reason) => (
-            <div key={reason.text} className="flex items-start gap-3 bg-white/10 rounded-xl px-5 py-4">
-              <span className="text-lg flex-shrink-0">{reason.icon}</span>
-              <p className="text-white text-sm leading-relaxed">{reason.text}</p>
+          {reasons.map((reason, i) => (
+            <div
+              key={i}
+              className="flex items-start gap-3 px-5 py-4 rounded-xl"
+              style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}
+            >
+              <div
+                className="flex-shrink-0 mt-1 rounded-full"
+                style={{ width: '8px', height: '8px', backgroundColor: 'var(--green-mid)' }}
+              />
+              <p
+                style={{
+                  fontFamily: 'var(--font-body, system-ui)',
+                  fontSize: '14px',
+                  color: 'rgba(255,255,255,0.72)',
+                  lineHeight: 1.7,
+                }}
+              >
+                {reason}
+              </p>
             </div>
           ))}
         </div>

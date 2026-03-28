@@ -1,24 +1,118 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --green:        #2D7A27;
+  --green-dark:   #1E5A1B;
+  --green-darker: #163014;
+  --green-mid:    #3A9033;
+  --green-tint:   #F0F7EF;
+  --green-light:  #E2F0E1;
+  --white:        #FFFFFF;
+  --off-white:    #F7FAF7;
+  --text:         #1A2B1A;
+  --text-soft:    #4A644A;
+  --text-muted:   rgba(26, 43, 26, 0.52);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-brand-green: #2D7A27;
-  --color-brand-green-dark: #1E5A1B;
-  --color-brand-green-light: #E8F5E9;
+  --color-green:        var(--green);
+  --color-green-dark:   var(--green-dark);
+  --color-green-tint:   var(--green-tint);
+  --color-green-light:  var(--green-light);
+  --color-text:         var(--text);
+  --color-text-soft:    var(--text-soft);
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--white);
+  color: var(--text);
+  font-family: var(--font-body, system-ui, sans-serif);
+}
+
+/* ── Animations ─────────────────────────────────────────── */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.anim-1 { animation: fadeUp 0.8s 0.05s ease both; }
+.anim-2 { animation: fadeUp 0.8s 0.18s ease both; }
+.anim-3 { animation: fadeUp 0.8s 0.31s ease both; }
+.anim-4 { animation: fadeUp 0.8s 0.44s ease both; }
+.anim-5 { animation: fadeUp 0.8s 0.57s ease both; }
+
+/* ── Buttons ─────────────────────────────────────────────── */
+
+.btn-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  color: var(--green);
+  padding: 13px 32px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.btn-white:hover {
+  background-color: #f0faf0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.btn-outline-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255,255,255,0.45);
+  color: rgba(255,255,255,0.9);
+  padding: 13px 32px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.btn-outline-white:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.btn-green {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--green);
+  color: #ffffff;
+  padding: 13px 32px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.btn-green:hover    { background-color: var(--green-dark); }
+.btn-green:disabled { background-color: rgba(45,122,39,0.4); cursor: not-allowed; }
+
+/* ── Service cards ───────────────────────────────────────── */
+
+.service-card {
+  background-color: var(--white);
+  border-radius: 12px;
+  padding: 28px;
+  border: 1px solid rgba(45,122,39,0.1);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  cursor: default;
+}
+.service-card:hover {
+  box-shadow: 0 8px 24px rgba(45,122,39,0.12);
+  border-color: rgba(45,122,39,0.3);
+  transform: translateY(-2px);
 }

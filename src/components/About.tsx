@@ -1,16 +1,16 @@
 const values = [
   {
-    icon: '🔬',
+    num: '01',
     title: 'Precisión',
-    description: 'Utilizamos equipos de última generación y protocolos rigurosos para garantizar resultados exactos.',
+    description: 'Equipos de última generación y protocolos rigurosos garantizan resultados exactos en cada análisis.',
   },
   {
-    icon: '🤝',
+    num: '02',
     title: 'Confianza',
     description: 'Más de una década construyendo relaciones sólidas con pacientes, médicos y clínicas de la región.',
   },
   {
-    icon: '⚡',
+    num: '03',
     title: 'Rapidez',
     description: 'Entregamos resultados en el menor tiempo posible, sin comprometer la calidad del análisis.',
   },
@@ -18,45 +18,123 @@ const values = [
 
 export default function About() {
   return (
-    <section id="quienes-somos" className="py-24 bg-white">
+    <section id="quienes-somos" className="py-28 bg-white">
       <div className="max-w-6xl mx-auto px-6">
-        <div className="grid md:grid-cols-2 gap-16 items-center">
-          {/* Text */}
+        <div className="grid md:grid-cols-2 gap-16 items-start">
+
+          {/* Left — text */}
           <div>
-            <span className="text-[#2D7A27] font-semibold text-sm uppercase tracking-widest">
+            <span
+              className="inline-block text-xs font-semibold tracking-widest uppercase mb-4"
+              style={{ color: 'var(--green)', fontFamily: 'var(--font-body, system-ui)' }}
+            >
               Quiénes Somos
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-3 mb-6">
+
+            <h2
+              className="mb-6"
+              style={{
+                fontFamily: 'var(--font-heading, system-ui)',
+                fontSize: 'clamp(28px, 3.5vw, 44px)',
+                fontWeight: 700,
+                lineHeight: 1.15,
+                color: 'var(--text)',
+                letterSpacing: '-0.02em',
+              }}
+            >
               Décadas de experiencia al servicio de tu salud
             </h2>
-            <p className="text-gray-600 mb-4 leading-relaxed">
+
+            <p
+              className="mb-5"
+              style={{
+                fontFamily: 'var(--font-body, system-ui)',
+                fontSize: '15px',
+                lineHeight: 1.85,
+                fontWeight: 400,
+                color: 'var(--text-soft)',
+              }}
+            >
               DAEN Lab nació con la misión de brindar servicios de diagnóstico clínico de alta
               calidad, accesibles y oportunos. Desde nuestros inicios, hemos atendido a miles
               de pacientes con el compromiso de ofrecer resultados precisos que apoyen las
               decisiones médicas.
             </p>
-            <p className="text-gray-600 leading-relaxed">
+
+            <p
+              className="mb-8"
+              style={{
+                fontFamily: 'var(--font-body, system-ui)',
+                fontSize: '15px',
+                lineHeight: 1.85,
+                fontWeight: 400,
+                color: 'var(--text-soft)',
+              }}
+            >
               Contamos con profesionales certificados en bioquímica, microbiología y diagnóstico
               molecular, respaldados por tecnología de vanguardia y un sistema de calidad
               alineado con estándares internacionales.
             </p>
 
-            <div className="mt-8 p-5 bg-[#E8F5E9] rounded-xl border-l-4 border-[#2D7A27]">
-              <p className="text-[#1E5A1B] font-semibold italic">
+            <div
+              className="rounded-xl p-5"
+              style={{
+                backgroundColor: 'var(--green-tint)',
+                borderLeft: '4px solid var(--green)',
+              }}
+            >
+              <p
+                style={{
+                  fontFamily: 'var(--font-body, system-ui)',
+                  fontSize: '15px',
+                  fontStyle: 'italic',
+                  fontWeight: 400,
+                  color: 'var(--green-dark)',
+                  lineHeight: 1.7,
+                }}
+              >
                 "Nuestra visión es ser el laboratorio de referencia en la región, distinguido
                 por la excelencia científica y el trato humano a cada paciente."
               </p>
             </div>
           </div>
 
-          {/* Values */}
-          <div className="flex flex-col gap-6">
+          {/* Right — numbered values */}
+          <div className="flex flex-col gap-5 mt-2">
             {values.map((v) => (
-              <div key={v.title} className="flex gap-5 p-5 rounded-xl bg-gray-50 hover:bg-[#E8F5E9] transition-colors">
-                <span className="text-3xl flex-shrink-0">{v.icon}</span>
+              <div
+                key={v.num}
+                className="flex gap-5 p-6 rounded-xl transition-colors duration-200"
+                style={{ backgroundColor: 'var(--off-white)', border: '1px solid rgba(45,122,39,0.08)' }}
+              >
+                <div
+                  className="flex-shrink-0 font-bold text-lg leading-none mt-0.5"
+                  style={{ color: 'var(--green)', fontFamily: 'var(--font-heading, system-ui)', opacity: 0.5 }}
+                >
+                  {v.num}
+                </div>
                 <div>
-                  <h3 className="font-bold text-gray-900 text-lg mb-1">{v.title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{v.description}</p>
+                  <h3
+                    className="mb-1.5 font-semibold"
+                    style={{
+                      fontFamily: 'var(--font-heading, system-ui)',
+                      fontSize: '18px',
+                      color: 'var(--text)',
+                    }}
+                  >
+                    {v.title}
+                  </h3>
+                  <p
+                    style={{
+                      fontFamily: 'var(--font-body, system-ui)',
+                      fontSize: '14px',
+                      lineHeight: 1.75,
+                      fontWeight: 400,
+                      color: 'var(--text-soft)',
+                    }}
+                  >
+                    {v.description}
+                  </p>
                 </div>
               </div>
             ))}
